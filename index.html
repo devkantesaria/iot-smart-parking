@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#123c69" />
+  <link rel="stylesheet" href="style.css" />
+  <title>ParkSmart | Pre-book Parking</title>
+</head>
+<body>
+  <header class="topbar"><div class="brand"><span>Ⓟ</span><div>ParkSmart<small>Easy • Secure • Fast</small></div></div><div id="networkStatus" class="network">● Online</div></header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">SMART PARKING SYSTEM</p><h1>Parking slot, ab pehle se book karein.</h1>
+      <p>Apni vehicle ki pre-booking karein aur parking par bina time waste kiye pahunchiye.</p>
+      <div class="stats"><div><strong id="availableCount">6</strong><span>Slots available</span></div><div><strong>₹30</strong><span>Per hour</span></div><div><strong id="reservationCount">0</strong><span>Reserved today</span></div></div>
+    </section>
+    <section class="section"><div class="section-head"><div><p class="eyebrow">LIVE AVAILABILITY</p><h2>Choose your parking slot</h2></div><button class="text-btn" id="refreshBtn">↻ Refresh</button></div><div id="slotGrid" class="slot-grid"></div><p class="legend"><i class="available-dot"></i> Available <i class="reserved-dot"></i> Reserved <i class="occupied-dot"></i> Occupied</p></section>
+    <section class="section booking-wrap" id="bookingSection">
+      <div><p class="eyebrow">QUICK PRE-BOOKING</p><h2>Reserve your slot</h2><p class="muted">Booking ke baad aapka chosen slot dusre users ko available nahi dikhega.</p></div>
+      <form id="bookingForm" class="booking-form">
+        <label>Selected Slot<input id="slotInput" required readonly placeholder="Slot select karein" /></label>
+        <label>Full Name<input id="nameInput" required placeholder="Jaise: Rahul Sharma" /></label>
+        <label>Mobile Number<input id="phoneInput" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10 digit mobile number" /></label>
+        <label>Vehicle Number<input id="vehicleInput" required placeholder="GJ 01 AB 1234" /></label>
+        <div class="two-col"><label>Date<input id="dateInput" type="date" required /></label><label>Entry Time<input id="timeInput" type="time" required /></label></div>
+        <label>Parking Duration<select id="hoursInput"><option value="1">1 hour — ₹30</option><option value="2">2 hours — ₹60</option><option value="3">3 hours — ₹90</option><option value="4">4 hours — ₹120</option><option value="6">6 hours — ₹180</option><option value="8">8 hours — ₹240</option></select></label>
+        <div class="total"><span>Total amount</span><strong id="totalAmount">₹30</strong></div>
+        <label class="check"><input id="offlineInput" type="checkbox" /> <span>Offline booking / Pay at parking</span></label>
+        <button class="primary-btn" type="submit">Confirm Booking →</button><p class="form-note">Online payment demo mode enabled. Actual payment gateway can be connected later.</p>
+      </form>
+    </section>
+    <section class="section history"><div class="section-head"><div><p class="eyebrow">MY BOOKINGS</p><h2>Order history</h2></div><button id="exportBtn" class="outline-btn">Download CSV</button></div><div id="historyList" class="history-list"><p class="muted">Aapki booking history yahan dikhegi.</p></div></section>
+  </main>
+  <footer>© 2026 ParkSmart • सुरक्षित, तेज़ और आसान parking</footer>
+  <div class="modal hidden" id="successModal"><div class="modal-card"><span class="success-icon">✓</span><h2>Booking Confirmed!</h2><p id="successText"></p><div id="bookingId" class="booking-id"></div><button class="primary-btn" id="closeModal">Done</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
